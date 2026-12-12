@@ -107,6 +107,29 @@ test('another Claude scope is detected before any mutations', () => {
   assert.equal(host.writes.length, 0);
 });
 
+test('Claude scopes native setup, health and removal to the current project', () => {
+  const host = hostFixture('claude', { registered: true, scope: 'project' });
+  const run = (binary, args) => {
+    const output = host.run(binary, args);
+    if (args.join(' ') !== 'plugin list --json') return output;
+    const entries = JSON.parse(output).map(entry => ({ ...entry, projectPath: process.cwd() }));
+    return JSON.stringify([
+      { id: PLUGIN, scope: 'project', projectPath: '/other-project', enabled: true },
+      { id: PLUGIN, scope: 'local', projectPath: '/another-project', enabled: true },
+      ...entries,
+    ]);
+  };
+  const options = parseArgs(['setup', '--target', 'claude', '--scope', 'project', '--github']);
+  const fixture = { ...host, run };
+  assert.throws(() => install({ ...options, command: 'doctor' }, fixture), /not fully installed/);
+  install(options, fixture);
+  assert.deepEqual(host.writes[0].slice(1), ['plugin', 'install', PLUGIN, '--scope', 'project']);
+  install({ ...options, command: 'doctor' }, fixture);
+  install({ ...options, command: 'uninstall' }, fixture);
+  assert.equal(host.state.installed, false);
+  assert.equal(host.writes.length, 2);
+});
+
 test('requested Claude scope is passed to the native install', () => {
   const host = hostFixture('claude');
   install(parseArgs(['setup', '--target', 'claude', '--scope', 'local', '--github']), host);

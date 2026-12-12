@@ -182,7 +182,13 @@ function inventory(options, run) {
   }
   const matches = marketList.filter(entry => entry.name === MARKETPLACE);
   if (matches.length > 1) throw new Error('Multiple just-vibe marketplaces found. Resolve the ambiguity in the host before retrying.');
-  const installed = pluginList.filter(entry => (entry.pluginId || entry.id) === PLUGIN);
+  const installed = pluginList.filter(entry => {
+    if ((entry.pluginId || entry.id) !== PLUGIN) return false;
+    // Claude lists project and local registrations from every directory, and reports
+    // enabled relative to the current directory even for those other records.
+    if (host !== 'claude' || options.scope === 'user' || !entry.projectPath) return true;
+    return canonicalSource(entry.projectPath, true) === canonicalSource(process.cwd(), true);
+  });
   if (host === 'claude' && installed.some(entry => entry.scope !== options.scope)) {
     throw new Error('just-vibe is also installed at another Claude scope. Use that scope or resolve it with claude plugin list before proceeding.');
   }
@@ -333,7 +339,7 @@ export function install(options, { run = execute, log = console.log, source = so
     if (expectedVersion && final.installed.version !== expectedVersion) throw new Error(`Host still reports v${final.installed.version || 'unknown'} instead of bundled v${expectedVersion}. Run update and inspect its plugin list.`);
     if (host === 'claude') {
       const result = shortcuts(options, { source, operation: 'install' });
-      log(`Claude shortcuts ready: ${result.files} command files. Use /jv <command>, /just-vibe <command>, /jv:<command>, or /just-vibe:<command>.`);
+      log(`Claude shortcuts ready: ${result.files} command files. Use /jv <command> for any workflow, or /just-vibe:<command> for a listed skill.`);
     }
     log(`Ready: ${PLUGIN}. Start a new conversation to load the skills.`);
     log('Review new or changed plugin hooks in your host (Codex: /hooks). Once trusted, describe your task normally. No workflow name is required. The installer does not grant hook trust or service permissions.');

@@ -13,7 +13,7 @@ Choose a [machine learning engineer profile](/profiles/machine-learning-engineer
 ## Plan compute explicitly
 
 ```text
-/just-vibe:ml-train Plan checkpointed training on one GPU for at most
+/jv ml-train Plan checkpointed training on one GPU for at most
 six hours. Preserve the sample order when resuming. Do not provision compute.
 ```
 
@@ -22,7 +22,7 @@ Supply the model, data version, hardware constraints, budget, checkpoint policy,
 ## Compare the evidence, not just the score
 
 ```text
-/just-vibe:ml-evaluate Compare these MLflow exports, including weak
+/jv ml-evaluate Compare these MLflow exports, including weak
 segments. Check that splits and evaluation protocols are comparable.
 ```
 

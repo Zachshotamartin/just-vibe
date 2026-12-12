@@ -163,6 +163,8 @@ test('a first install lists the entry workflows; an existing full install keeps 
   stageBundle(ruled, { target: 'claude', selection: { rules: ['typescript'] } });
   const recorded = JSON.parse(readFileSync(join(ruled, 'plugins/just-vibe/selection.json'), 'utf8'));
   assert.deepEqual([recorded.profile, recorded.rules], ['entry', ['typescript']]);
+  assert.equal(stageBundle(ruled, { target: 'claude', selection: { rules: ['typescript'] } }), validateBundle(ruled));
+  assert.throws(() => stageBundle(ruled, { target: 'claude', selection: { rules: [] } }), /Use update/);
 });
 
 test('Claude code intelligence registers PATH language servers, survives updates and turns off', async t => {
@@ -186,6 +188,7 @@ test('Claude code intelligence registers PATH language servers, survives updates
   assert.match(marker().codeIntelligence.binaries[0].sha256, /^[0-9a-f]{64}$/);
   stageBundle(destination, { target: 'claude', replace: true, env });
   assert.ok(existsSync(lsp), 'an update keeps code intelligence on');
+  assert.throws(() => stageBundle(destination, { target: 'claude', codeIntelligence: false }), /Use update/);
   stageBundle(destination, { target: 'claude', replace: true, codeIntelligence: false, env });
   assert.equal(existsSync(lsp), false);
   assert.equal(marker().codeIntelligence, undefined);

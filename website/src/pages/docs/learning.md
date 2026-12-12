@@ -7,7 +7,7 @@ description: Understand the idea, see it work, then try it for yourself.
 ## Learn a topic
 
 ```text
-/just-vibe:teach linked lists in TypeScript. I understand arrays;
+/jv teach linked lists in TypeScript. I understand arrays;
 show me a small example and explain the tradeoffs.
 ```
 
@@ -16,7 +16,7 @@ show me a small example and explain the tradeoffs.
 ## Understand an implementation
 
 ```text
-/just-vibe:teach the concepts needed to implement ml-evaluate.
+/jv teach the concepts needed to implement ml-evaluate.
 Connect the concepts to the actual workflow and verification steps.
 ```
 
@@ -27,7 +27,7 @@ For an explanation of existing code or behavior, use [explain](/commands/explain
 ## Ask for practice
 
 ```text
-/just-vibe:teach Create a hands-on exercise for the retry logic
+/jv teach Create a hands-on exercise for the retry logic
 in this repository. Give me hints without implementing my solution.
 ```
 
@@ -36,7 +36,7 @@ When explicitly requested, the agent can prepare solution and learner worktrees 
 ## Use native assessment questions
 
 ```text
-/just-vibe:teach-test Quiz me on linked lists with multiple-choice
+/jv teach-test Quiz me on linked lists with multiple-choice
 questions. Explain each answer after I respond.
 ```
 

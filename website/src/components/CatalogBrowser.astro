@@ -100,7 +100,7 @@ const noun = kind === 'commands' ? 'commands' : 'profiles';
         const tokens = search.value
           .trim()
           .toLowerCase()
-          .replace(/^\/just-vibe:/, '')
+          .replace(/^\/(?:just-vibe|jv)(?::|\s+)/, '')
           .split(/\s+/)
           .filter(Boolean);
         let total = 0;

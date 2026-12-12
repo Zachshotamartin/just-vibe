@@ -20,15 +20,15 @@ The user owns all changes and resulting work. Role names describe a working appr
 
 ## Host invocation
 
-Use the profile or profiles entry in the active host's just-vibe skill picker. Claude examples:
+In Codex, select the **auto** skill and ask it to use **profile** to apply a role or **profiles** to browse roles. In Claude Code, use the installed dispatcher.
 
 ```text
-/just-vibe:profiles architecture and senior engineering roles
-/just-vibe:profile machine-learning-engineer, with mlops-engineer as secondary
-/just-vibe:profile principal-engineer for this design review; keep the scope local
-/just-vibe:profile auto — choose for this task based on the repository and brief
-/just-vibe:profile status
-/just-vibe:profile clear
+/jv profiles architecture and senior engineering roles
+/jv profile machine-learning-engineer, with mlops-engineer as secondary
+/jv profile principal-engineer for this design review; keep the scope local
+/jv profile auto — choose for this task based on the repository and brief
+/jv profile status
+/jv profile clear
 ```
 
 Appended constraints remain part of the task. Selecting a role alone does not start all its suggested workflows or create a team of agents.

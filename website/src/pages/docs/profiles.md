@@ -9,11 +9,11 @@ description: Give the agent a useful professional perspective without changing t
 The [profile library](/profiles/) includes application engineering, interfaces, platform infrastructure, data, machine learning, security, architecture and technical leadership, quality and developer relations, and specialized systems. Every profile includes priorities, a decision principle, verification guidance, boundaries, and a concrete contribution.
 
 ```text
-/just-vibe:profile Set machine-learning-engineer for this implementation,
+/jv profile Set machine-learning-engineer for this implementation,
 with mlops-engineer as a secondary focus.
 ```
 
-In Codex, select **profile** from just-vibe and provide the role and task. Use [profiles](/commands/profiles/) to discover roles from the current work.
+In Codex, select the **auto** skill from just-vibe and ask it to use the **profile** workflow with your role and task. Use [profiles](/commands/profiles/) to discover roles from the current work.
 
 ## What actually changes
 
@@ -26,7 +26,7 @@ Profiles should produce useful task artifacts and relevant checks, not merely ch
 You can explicitly select or pin a profile. The agent may propose a better fit when the task changes, but it should preserve your pin unless you ask to change it. A secondary role adds a relevant lens without turning every task into a committee.
 
 ```text
-/just-vibe:profile Use principal-engineer to review this design,
+/jv profile Use principal-engineer to review this design,
 but keep the change local and do not redesign the platform.
 ```
 

@@ -48,13 +48,11 @@ const related = commands
       <section id="examples">
         <h2>Make it your own.</h2>
         <p>
-          In Claude Code, use the slash command and add your context. In Codex, select{' '}
-          <strong>{c.id}</strong> from the just-vibe skill picker, then send the same brief.
+          In Claude Code, copy an example below. In Codex, select the <strong>auto</strong> skill
+          from just-vibe and ask it to use the <strong>{c.id}</strong> workflow with the example brief.
         </p>
         <p>
-          Version 0.11.0 also supports <code>/jv {c.id}</code>,{' '}
-          <code>/just-vibe {c.id}</code> and <code>/jv:{c.id}</code> in Claude.{' '}
-          <a href="/docs/command-shortcuts/">See shortcut setup and context examples.</a>
+          <a href="/docs/command-shortcuts/">See the shortcut guide for other invocation forms.</a>
         </p>
         {c.examples.map((example, i) => (
           <div class="example">
@@ -63,7 +61,7 @@ const related = commands
             </span>
             <div class="code-block">
               <code id={`example-${i}`}>
-                /just-vibe:{c.id} {example.brief}
+                /jv {c.id} {example.brief}
               </code>
               <button
                 class="copy-button"

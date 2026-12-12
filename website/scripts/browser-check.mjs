@@ -55,21 +55,21 @@ try {
   await page.locator('#demo-brief').fill('Teach linked lists using a small example.');
   await page.locator('#demo-copy').click();
   await page.waitForFunction(async () =>
-    (await navigator.clipboard.readText()).startsWith('/just-vibe:teach '),
+    (await navigator.clipboard.readText()).startsWith('/jv teach '),
   );
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    '/just-vibe:teach Teach linked lists using a small example.',
+    '/jv teach Teach linked lists using a small example.',
   );
   await page.locator('#demo-host').selectOption('codex');
   await page.locator('#demo-copy').click();
   await page.waitForFunction(
     async () =>
-      (await navigator.clipboard.readText()) === 'Teach linked lists using a small example.',
+      (await navigator.clipboard.readText()) === 'Use the just-vibe teach workflow. Teach linked lists using a small example.',
   );
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    'Teach linked lists using a small example.',
+    'Use the just-vibe teach workflow. Teach linked lists using a small example.',
   );
   assert.ok(await page.locator('#demo-instruction').isVisible());
   await page.waitForFunction(
@@ -93,10 +93,12 @@ try {
   assert.ok(await page.locator('.empty-state').isVisible());
   await page.locator('[data-reset]').click();
   assert.equal(await page.locator('.catalog-item:visible').count(), counts.commands);
-  await page.locator('#catalog-search').fill('/just-vibe:teach-test');
-  assert.ok(await page.locator('a.catalog-item[href="/commands/teach-test/"]').isVisible());
+  for (const query of ['/just-vibe:teach-test', '/jv:teach-test', '/just-vibe teach-test', '/jv teach-test']) {
+    await page.locator('#catalog-search').fill(query);
+    assert.ok(await page.locator('a.catalog-item[href="/commands/teach-test/"]').isVisible());
+  }
   await page.reload();
-  assert.equal(await page.locator('#catalog-search').inputValue(), '/just-vibe:teach-test');
+  assert.equal(await page.locator('#catalog-search').inputValue(), '/jv teach-test');
   await visit('/profiles/?family=ml');
   assert.ok(
     await page.locator('a.catalog-item[href="/profiles/machine-learning-engineer/"]').isVisible(),

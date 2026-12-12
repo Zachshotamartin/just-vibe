@@ -36,7 +36,7 @@ With automatic assistance enabled, ask “Fix the mobile menu,” “Investigate
 /just-vibe:reprompt Make this React bug report actionable. Keep the existing API.
 ```
 
-In Codex, choose the matching skill from the just-vibe plugin and append your request. Native invocation formats differ by host; [the shortcut guide](https://just-vibe-tools.vercel.app/docs/command-shortcuts/) explains the supported mappings.
+The native Claude form `/just-vibe:<name>` requires a listed skill. For any installed workflow, use `/jv <name>` in Claude, or select **auto** in Codex and ask it to use that workflow with your request. Native invocation formats differ by host; [the shortcut guide](https://just-vibe-tools.vercel.app/docs/command-shortcuts/) explains the supported mappings.
 
 | Need | Workflow or capability |
 | --- | --- |

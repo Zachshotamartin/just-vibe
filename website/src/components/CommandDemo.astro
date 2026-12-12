@@ -58,13 +58,13 @@ const choices = [
       </select>
     </div>
     <p id="demo-instruction" class="muted" hidden>
-      Select the <strong id="demo-skill">auto</strong> skill from just-vibe, then send this brief.
+      Select the <strong>auto</strong> skill from just-vibe, then send the copied prompt.
     </p>
     <label class="sr-only" for="demo-brief">
       Your context
     </label>
     <span class="demo-command" id="demo-command">
-      /just-vibe:auto
+      /jv auto
     </span>
     <textarea id="demo-brief" rows="4" maxlength="2000">{choices[0].brief}</textarea>
     <div class="demo-editor-bottom">
@@ -76,7 +76,7 @@ const choices = [
         class="button button-lime"
         id="demo-copy"
         aria-live="polite"
-        data-copy={`/just-vibe:auto ${choices[0].brief}`}
+        data-copy={`/jv auto ${choices[0].brief}`}
       >
         Copy prompt{' '}
         <span aria-hidden="true">
@@ -99,12 +99,11 @@ const choices = [
       const update = () => {
         const claude = host.value === 'claude';
         demo.querySelector<HTMLElement>('#demo-command')!.hidden = !claude;
-        demo.querySelector<HTMLElement>('#demo-command')!.textContent = `/just-vibe:${command}`;
+        demo.querySelector<HTMLElement>('#demo-command')!.textContent = `/jv ${command}`;
         demo.querySelector<HTMLElement>('#demo-instruction')!.hidden = claude;
-        demo.querySelector<HTMLElement>('#demo-skill')!.textContent = command;
         demo.querySelector<HTMLButtonElement>('#demo-copy')!.dataset.copy = claude
-          ? `/just-vibe:${command} ${brief.value}`
-          : brief.value;
+          ? `/jv ${command} ${brief.value}`
+          : `Use the just-vibe ${command} workflow. ${brief.value}`;
         demo.querySelector<HTMLAnchorElement>('#demo-detail')!.href = `/commands/${command}/`;
       };
       demo.querySelectorAll<HTMLButtonElement>('[data-command]').forEach((button) =>

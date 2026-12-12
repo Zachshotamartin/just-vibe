@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { applySelection, DEFAULT_SELECTION } from './selection.mjs';
@@ -78,8 +79,19 @@ function rejectLinks(path) {
 // Retain a valid managed copy on host failure so the same operation can be retried.
 export function stageBundle(destination, { root = packageRoot, replace = false, selection, target = 'codex', codeIntelligence, env = process.env } = {}) {
   const existing = inspectManaged(destination);
-  if (selection && existing && !replace && JSON.stringify(selection) !== JSON.stringify(existing.selection)) throw Error('Use update to change an existing installation selection.');
-  if (existing && !replace) { validateBundle(destination); return existing.version; }
+  if (existing && !replace) {
+    const current = { profile: 'full', packs: [], rules: [], ...existing.selection };
+    for (const [key, requested] of Object.entries(selection || {})) {
+      const matches = Array.isArray(requested)
+        ? isDeepStrictEqual(new Set(requested), new Set(current[key]))
+        : requested === current[key];
+      if (!matches) throw Error('Use update to change an existing installation selection.');
+    }
+    if (codeIntelligence !== undefined && codeIntelligence !== Boolean(existing.codeIntelligence?.enabled))
+      throw Error('Use update to change code intelligence on an existing installation.');
+    validateBundle(destination);
+    return existing.version;
+  }
   let version;
   try { version = validateBundle(root); }
   catch (error) {

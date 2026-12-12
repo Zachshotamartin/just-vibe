@@ -30,8 +30,8 @@ Repeated **setup preserves an existing managed version**. To refresh an existing
 
 1. Confirm the host supports native plugins and is on your PATH.
 2. Run doctor for the same host and scope used during setup.
-3. Update the managed payload, then open a new conversation.
-4. In Codex, use the just-vibe skill picker. In Claude, use the namespaced slash command.
+3. The default installation lists 17 native skills. For any workflow in the catalog, use `/jv <name>` in Claude, or select **auto** in Codex and ask for that workflow by name.
+4. To list every skill in the native picker, run update with `--profile full` for your host and scope, then start a new conversation.
 
 An installed CLI is not proof of authenticated GitHub, Vercel, or database access. Check those tools separately when a workflow needs them.
 

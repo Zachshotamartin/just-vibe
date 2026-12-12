@@ -29,7 +29,7 @@ test('site uses the same effective command contracts as the CLI, including alias
 test('every command, profile and documented guide is statically published', () => {
   for (const c of commands) {
     const html = read(`commands/${c.id}/index.html`);
-    assert.ok(html.includes(`/just-vibe:${c.id}`));
+    assert.ok(html.includes(`/jv ${c.id} `));
     assert.ok(html.includes('Technical guidance'));
     assert.ok(html.includes('When to stop or clarify'));
   }

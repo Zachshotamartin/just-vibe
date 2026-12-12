@@ -15,7 +15,7 @@ With just-vibe **0.11.0 or newer** installed for **Claude Code**, these are equi
 /just-vibe:reprompt Make this prompt clearer: Fix the stale search results.
 ```
 
-Use whichever form is easiest to remember. Replace `reprompt` with any command included in your installation. All forms use the same canonical workflow, defaults and permission boundaries. A shortcut does not grant permission to deploy, publish or change data.
+Use `/jv <command>`, `/just-vibe <command>` or `/jv:<command>` for any installed workflow. The native `/just-vibe:<command>` form appears only for listed skills. A new default installation lists 17 skills, including `reprompt`, and keeps the remaining workflows available as references. All forms use the same canonical workflow, defaults and permission boundaries. A shortcut does not grant permission to deploy, publish or change data.
 
 **Version:** `reprompt` and these shortcuts require just-vibe 0.11.0 or newer. Update older installations and start a fresh host conversation.
 
@@ -40,7 +40,7 @@ whether I want to try an exercise.
 Start with logs and gradient statistics. Keep the training run alive.
 ```
 
-The first name selects one workflow. Mentioning another command later supplies context; it does not automatically start a second workflow. Unknown names produce a correction request instead of silently running a different command. Excluded or disabled skills must be enabled before they can run.
+The first name selects one workflow. Mentioning another command later supplies context; it does not automatically start a second workflow. Unknown names produce a correction request instead of silently running a different command. The dispatchers can load reference workflows with the plugin’s workflow loader.
 
 ## Improve a prompt with reprompt
 
@@ -70,7 +70,7 @@ User scope follows `CLAUDE_CONFIG_DIR`, or `~/.claude` by default. Project and l
 
 ## Codex and other agents
 
-In Codex, select the command from the **just-vibe skill picker**, then append the same request. Custom Claude slash-menu entries are not portable to Codex. Use its native skill mention or picker if the input box rejects an unknown slash command.
+In Codex, select the **auto** skill from just-vibe and ask it to use the named workflow with your request. You can also choose a workflow directly when it appears in your skill picker. Custom Claude slash-menu entries are not portable to Codex. Use its native skill mention or picker if the input box rejects an unknown slash command.
 
 The just-vibe router recognizes all four forms when they reach it as request text, including through `route` or supported prompt hooks. This does not register new slash commands inside another application's input box. Other editor adapters use that editor's skill interface; consult [compatibility](/docs/compatibility/).
 
